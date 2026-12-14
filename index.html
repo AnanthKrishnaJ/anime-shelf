@@ -870,6 +870,22 @@ body:not(.r-wait) .sechead h2,.sechead.r-done h2{background-size:100% 2px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .r-wait [data-r]{opacity:1;transform:none;filter:none}}
+/* Discover */
+#dsheet .xin{gap:14px}
+#dTitle{padding-right:40px}
+.d-pick{display:grid;grid-template-columns:minmax(80px,116px) minmax(0,1fr);gap:18px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:14px}
+.d-pick[hidden]{display:none}
+.d-pick img,.d-cover{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:9px}
+.d-cover{display:grid;place-items:center;background:#171717;color:#fff;font-size:36px;font-weight:800}
+.d-pick h3{font-size:clamp(20px,4vw,30px);line-height:1.15;margin:0 0 6px;overflow-wrap:anywhere}
+.d-pick p+p{margin-top:7px}
+.d-links,.d-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.d-list{border-top:1px solid var(--line);padding-top:12px}
+.d-list summary{cursor:pointer;font-weight:700}
+.d-list p{margin:8px 0}
+.d-list input{max-width:100%;font:inherit}
+#dStatus,#dSources{font-size:.875rem}
+@media(max-width:460px){.d-pick{grid-template-columns:76px minmax(0,1fr);gap:12px;padding:10px}}
 </style>
 </head>
 <body class="intro-on">
@@ -895,6 +911,7 @@ body:not(.r-wait) .sechead h2,.sechead.r-done h2{background-size:100% 2px}
     <a class="brand" href="#" id="brand"><i>A</i><h1 id="siteName">Ananth's Anime Shelf</h1></a>
     <span class="sync" id="sync"><b></b><span>Connecting…</span></span>
     <button class="ghost hbtn" type="button" id="searchBtn" aria-label="Search all anime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></button>
+    <button class="ghost hbtn" type="button" id="discoverBtn" aria-label="Discover an anime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2 1.8 5.2L20 9l-5.2 1.8L13 16l-1.8-5.2L6 9l5.2-1.8L13 2ZM5 14v6m-3-3h6m12-4v4m-2-2h4"/></svg><span>Discover</span></button>
     <button class="ghost hbtn acct" type="button" id="acctBtn" aria-label="Switch AniList account"><span class="aav" id="acctAv"></span><span>Switch</span></button>
     <button class="ghost hbtn" type="button" id="wNav" aria-label="Open Wrapped"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.6L20 9.5l-4.5 3.9L17 19l-5-3-5 3 1.5-5.6L4 9.5l5.8-.9z"/></svg><span>Wrapped</span></button>
     <a class="ghost hbtn" href="#compare" id="cmpNav" aria-label="Compare with a friend"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6M16 12l3 3 3-3M19 15V4"/></svg><span>Compare</span></a>
@@ -1085,6 +1102,27 @@ body:not(.r-wait) .sechead h2,.sechead.r-done h2{background-size:100% 2px}
   </div>
 </div>
 <div class="ahint" id="ahint" hidden><span class="aav big"></span><div><b>Got an AniList account?</b><small>See your own anime, stats and Wrapped here.</small></div><button class="dark" type="button" id="ahintGo">Try it</button><button class="ahx" type="button" id="ahintX" aria-label="Dismiss">×</button></div>
+<div class="sheet xsheet" id="dsheet" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <button type="button" class="x" data-close aria-label="Close Discover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="xin">
+    <div><h2 id="dTitle">Discover an anime</h2><p id="dSources"></p></div>
+    <div id="dResult" class="d-pick" hidden></div>
+    <p id="dStatus" role="status"></p>
+    <div class="d-actions">
+      <button id="dRoll" class="dark" type="button">Pick an anime</button>
+      <button id="dSeen" class="ghost" type="button" hidden>Already watched</button>
+    </div>
+    <details class="d-list">
+      <summary>MyAnimeList watch history</summary>
+      <p>Import your anime list to factor in your ratings and filter out more shows. The import stays in this browser.</p>
+      <p><a href="https://myanimelist.net/ownlist/export" target="_blank" rel="noopener">Export from MyAnimeList</a></p>
+      <label for="dFile">Anime export (.xml or .xml.gz)</label><br>
+      <input type="file" id="dFile" accept=".xml,.gz,text/xml,application/xml,application/gzip">
+      <button class="ghost" type="button" id="dRemove" hidden>Remove import</button>
+      <p id="dImportStatus" role="status"></p>
+    </details>
+  </div>
+</div>
 <div class="done" id="done" role="dialog" aria-modal="true" aria-labelledby="doneT"></div>
 <div id="report"></div>
 <button id="totop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
@@ -1142,7 +1180,7 @@ $("#heroEyebrow").textContent = IS_OWNER ? "Presented by Ananth" : `AniList · $
 /* ================= data ================= */
 const QUERY = `query($u:String,$t:MediaType){MediaListCollection(userName:$u,type:$t){user{name avatar{large medium}}lists{entries{
  status score(format:POINT_10_DECIMAL) progress progressVolumes updatedAt completedAt{year month day}
- media{id siteUrl title{romaji english} genres averageScore popularity season episodes chapters volumes seasonYear startDate{year}
+ media{id idMal siteUrl title{romaji english} genres averageScore popularity season episodes chapters volumes seasonYear startDate{year}
   format countryOfOrigin coverImage{extraLarge large color} bannerImage rankings{rank type allTime year season context}}}}}}`;
 
 async function gql(type,user=USER){
@@ -1166,7 +1204,7 @@ function normalize(col,type){
     const m=e.media;if(seen.has(m.id))continue;seen.add(m.id);
     const c=m.countryOfOrigin||"JP";
     const kind=type==="ANIME"?"anime":c==="KR"?"manhwa":(c==="CN"||c==="TW")?"manhua":"manga";
-    out.push({id:m.id,kind,t:m.title.english||m.title.romaji,ro:m.title.romaji,g:m.genres||[],s:e.score||0,st:STC[e.status]||"W",
+    out.push({id:m.id,mal:m.idMal,kind,t:m.title.english||m.title.romaji,ro:m.title.romaji,g:m.genres||[],s:e.score||0,st:STC[e.status]||"W",
       p:e.progress||0,pv:e.progressVolumes||0,ep:(type==="ANIME"?m.episodes:m.chapters)||0,vol:m.volumes||0,avg:m.averageScore||0,
       y:m.seasonYear||(m.startDate&&m.startDate.year)||0,f:FMT[m.format]||m.format||"?",c,u:e.updatedAt||0,
       cov:m.coverImage&&m.coverImage.large,covX:m.coverImage&&(m.coverImage.extraLarge||m.coverImage.large),col:m.coverImage&&m.coverImage.color,ban:m.bannerImage,url:m.siteUrl||`https://anilist.co/${type.toLowerCase()}/${m.id}`,
@@ -1915,7 +1953,7 @@ function fly(src,url){
     f.animate([{left:s.left+"px",top:s.top+"px",width:s.width+"px",height:s.height+"px",borderRadius:"10px"},{left:d.left+"px",top:d.top+"px",width:d.width+"px",height:d.height+"px",borderRadius:"12px"}],{duration:620,easing:"cubic-bezier(.2,.8,.2,1)",fill:"forwards"})
       .onfinish=()=>{t.style.visibility="";f.remove()}})}
 function show(sel){$("#scrim").classList.add("on");$(sel).classList.add("on");document.body.style.overflow="hidden"}
-function closeAll(keep){["#sheet","#xsheet","#asheet","#osheet","#ssheet","#appsheet","#done"].forEach(s=>$(s).classList.remove("on"));document.getElementById("flyer")?.remove();
+function closeAll(keep){["#sheet","#xsheet","#asheet","#osheet","#ssheet","#appsheet","#dsheet","#done"].forEach(s=>$(s).classList.remove("on"));document.getElementById("flyer")?.remove();
   if(keep!==true){$("#scrim").classList.remove("on");document.body.style.overflow="";lastFocus?.focus?.()}}
 
 /* ================= pick ================= */
@@ -1927,6 +1965,225 @@ function pick(){
   show("#done");
   (function roll(){const a=W[Math.floor(Math.random()*W.length)];if(i++<spins){paint(a,false);setTimeout(roll,60+i*12)}else{paint(a,true);confetti();box.querySelector("button").focus()}})();
 }
+
+/* ================= discover ================= */
+const DISC_KEY="shelf:discover:"+USER.toLowerCase();
+const DISC={
+  mal:store.get(DISC_KEY+":mal",[]),
+  seen:new Set(store.get(DISC_KEY+":seen",[])),
+  rolled:new Set(),
+  pool:null, signature:"", current:null, pending:false
+};
+const DISC_F=MEDIA_F+" idMal isAdult synonyms relations{edges{relationType node{id type format}}}";
+const DISC_PLANNED=new Set(["plan to watch","planned","planning","6"]);
+const DISC_COMPLETED=new Set(["completed","2"]);
+const DISC_FORMATS=new Set(["TV","TV_SHORT","ONA"]);
+const DISC_SHORTLIST=[
+  ["Mitsuboshi Colors","Mitsuboshi Colors",35078,2018,12,["Comedy","Slice of Life"],"Three friends explore Ueno and turn ordinary errands into neighborhood adventures."],
+  ["Sabagebu! - Survival Game Club!","Sabagebu!",20709,2014,12,["Action","Comedy"],"A school survival-game club turns its matches into wildly exaggerated parodies."],
+  ["Hanamaru Kindergarten","Hanamaru Youchien",6574,2010,12,["Comedy","Slice of Life","Romance"],"Three kindergarten friends turn everyday school life into a series of small misadventures."],
+  ["Slow Loop","Slow Loop",45425,2022,12,["Slice of Life"],"Two girls bond over fly fishing as their families move in together."],
+  ["Anne Happy","Anne Happy♪",31080,2016,12,["Comedy","Slice of Life"],"Five unlucky classmates try to make the best of a school program devoted to finding happiness."],
+  ["Sketchbook ~full color's~","Sketchbook: Full Color's",2942,2007,13,["Slice of Life","Comedy"],"A quiet art-club member sketches the people, cats, and scenery around her."],
+  ["Ruri Rocks","Ruri no Houseki",null,2025,13,["Slice of Life"],"A high-school girl learns to hunt for minerals with a geology graduate student."],
+  ["A Channel","A-Channel",9776,2011,12,["Comedy","Slice of Life"],"Four friends navigate the small routines and misunderstandings of high-school life."],
+  ["Non Non Biyori","Non Non Biyori",17549,2013,12,["Comedy","Slice of Life"],"Students in a tiny country school find their own fun amid the rhythms of rural life."],
+  ["D-Frag!","D-Frag!",20031,2014,12,["Comedy"],"A would-be delinquent gets drawn into a school game club run by eccentric classmates."]
+].map(([t,ro,mal,y,ep,g,description])=>({t,ro,mal,y,ep,g,description,f:"TV",votes:0,from:[]}));
+
+const discName=s=>String(s||"").normalize("NFKD").toLowerCase().replace(/\p{M}/gu,"").replace(/[^\p{L}\p{N}]/gu,"");
+function discKeys(a){
+  return [a.id&&"ani:"+a.id,a.mal&&"mal:"+a.mal,...[a.t,a.ro,...(a.aliases||[])].map(discName).filter(Boolean).map(s=>"title:"+s)].filter(Boolean);
+}
+function discHistory(shelf,mal,seen){
+  const blocked=new Set(seen), watched=new Set(), genres=new Map();
+  const malRatings=new Map(mal.filter(a=>DISC_COMPLETED.has(a.st)).map(a=>[discName(a.t),a.s]));
+  const completed=shelf.filter(a=>a.st==="C"||DISC_COMPLETED.has(a.st));
+  for(const a of [...shelf,...mal]){
+    if(a.st!=="P"&&!DISC_PLANNED.has(a.st))for(const key of discKeys(a))blocked.add(key);
+    if(a.id&&(a.st==="C"||a.st==="W"||DISC_COMPLETED.has(a.st)))watched.add(a.id);
+  }
+  for(const a of completed){
+    const malRating=malRatings.get(discName(a.t))||malRatings.get(discName(a.ro))||0;
+    const score=malRating&&a.s?(malRating+a.s)/2:malRating||a.s;
+    const weight=score ? Math.pow(score/10,2)*2 : 0.65;
+    for(const g of a.g||[])genres.set(g,(genres.get(g)||0)+weight/Math.sqrt(a.g.length));
+  }
+  return {blocked,watched,genres};
+}
+function discRank(pool,history){
+  const {blocked,watched,genres}=history;
+  const top=Math.max(1,...genres.values());
+  return pool.filter(a=>!discKeys(a).some(k=>blocked.has(k))&&
+    !(a.prequels||[]).some(id=>!watched.has(id)))
+    .map(a=>{
+      const matches=a.g.filter(g=>genres.has(g)).sort((x,y)=>genres.get(y)-genres.get(x));
+      const affinity=matches.reduce((n,g)=>n+genres.get(g)/top,0)/Math.sqrt(a.g.length||1);
+      const weight=0.25+affinity*3+Math.min(a.votes,50)/40+(a.avg||65)/100;
+      return {...a,matches,weight};
+    }).sort((a,b)=>b.weight-a.weight);
+}
+function discChoose(ranked,rolled,rng=Math.random){
+  const distinct=[], keys=new Set();
+  for(const a of ranked){
+    const ownKeys=discKeys(a);
+    if(ownKeys.some(k=>keys.has(k)))continue;
+    ownKeys.forEach(k=>keys.add(k));
+    distinct.push(a);
+  }
+  let pool=distinct.filter(a=>!discKeys(a).some(k=>rolled.has(k))).slice(0,24);
+  if(!pool.length&&distinct.length){
+    rolled.clear();
+    pool=distinct.slice(0,24);
+  }
+  let target=rng()*pool.reduce((n,a)=>n+a.weight,0);
+  for(const a of pool){
+    target-=a.weight;
+    if(target<0)return a;
+  }
+  return pool.at(-1);
+}
+function discSeeds(completed){
+  const favorites=completed.filter(a=>a.s>=9);
+  const shuffled=[...(favorites.length>=4?favorites:completed)];
+  for(let i=shuffled.length-1;i>0;i--){
+    const index=Math.floor(Math.random()*(i+1));
+    [shuffled[i],shuffled[index]]=[shuffled[index],shuffled[i]];
+  }
+  return shuffled.slice(0,5);
+}
+async function discCatalog(shelf,mal,genres){
+  const completed=shelf.filter(a=>a.st==="C");
+  const alSeeds=discSeeds(completed).filter(a=>a.id).map(a=>a.id);
+  const shelfTitles=new Set(shelf.flatMap(discKeys));
+  const malSeeds=discSeeds(mal.filter(a=>DISC_COMPLETED.has(a.st)&&a.mal&&!discKeys(a).some(k=>shelfTitles.has(k)))).map(a=>a.mal).slice(0,3);
+  const favorites=[...genres].filter(([genre])=>genre!=="Hentai").sort((a,b)=>b[1]-a[1]).slice(0,4).map(([genre])=>genre);
+  const fields="recommendations(page:1,perPage:8,sort:[RATING_DESC]){nodes{rating mediaRecommendation{"+DISC_F+"}}}";
+  const seedQuery=alSeeds.length?"own:Page(perPage:5){media(type:ANIME,id_in:$ids){title{romaji english} "+fields+"}}":"";
+  const malQuery=malSeeds.map((id,index)=>"mal"+index+":Media(type:ANIME,idMal:"+id+"){id idMal title{romaji english} genres "+fields+"}").join(" ");
+  const vars=["$genres:[String]","$page:Int",alSeeds.length?"$ids:[Int]":""].filter(Boolean).join(",");
+  const query="query("+vars+"){"+seedQuery+" "+malQuery+" catalog:Page(page:$page,perPage:32){media(type:ANIME,format_in:[TV,TV_SHORT,ONA],isAdult:false,status_in:[FINISHED,RELEASING],genre_in:$genres,averageScore_greater:64,sort:[POPULARITY_DESC]){"+DISC_F+"}}}";
+  const payload=await aq(query,{genres:favorites.length?favorites:null,page:1+Math.floor(Math.random()*4),...(alSeeds.length?{ids:alSeeds}:{})});
+  if(!payload?.catalog?.media&&!payload?.own?.media)throw new Error("AniList returned no catalog");
+  const imported=malSeeds.map((_,index)=>payload["mal"+index]).filter(Boolean);
+  const byId=new Map();
+  function add(m,source,rating){
+    if(!m||!m.id||m.isAdult!==false||!DISC_FORMATS.has(m.format)||!["FINISHED","RELEASING"].includes(m.status))return;
+    const a=byId.get(m.id)||{...rowFrom(m),mal:m.idMal,aliases:m.synonyms||[],votes:0,from:[],
+      prequels:(m.relations?.edges||[]).filter(e=>e.relationType==="PREQUEL"&&e.node?.type==="ANIME"&&DISC_FORMATS.has(e.node.format)).map(e=>e.node.id)};
+    if(source&&!a.from.includes(source)){
+      a.from.push(source);
+      a.votes+=Math.max(0,rating||0);
+    }
+    byId.set(m.id,a);
+  }
+  for(const m of payload.catalog?.media||[])add(m);
+  for(const seed of [...(payload.own?.media||[]),...imported]){
+    for(const rec of seed.recommendations?.nodes||[])add(rec?.mediaRecommendation,seed.title.english||seed.title.romaji,rec?.rating);
+  }
+  return {pool:[...byId.values()],malSeeds:imported};
+}
+function discSources(){
+  const shelf=rowsOf("anime").filter(a=>a.st==="C").length;
+  $("#dSources").textContent=fmtN(shelf)+" completed on "+DISPLAY+"’s shelf"+(DISC.mal.length?" · "+fmtN(DISC.mal.length)+(DISC.mal.length===1?" MyAnimeList entry imported":" MyAnimeList entries imported"):"");
+  $("#dRemove").hidden=!DISC.mal.length;
+}
+function discSafeUrl(value){
+  try{const url=new URL(value);return url.protocol==="https:"?esc(url.href):""}catch{return ""}
+}
+function discPaint(a){
+  const box=$("#dResult");
+  box.hidden=!a;$("#dSeen").hidden=!a;
+  if(!a){box.textContent="";return}
+  const why=a.from.length?"AniList viewers also recommend it after "+a.from.slice(0,2).join(" or ")+".":a.matches.length?"Matches your "+a.matches.slice(0,3).join(", ")+" viewing history.":"A pick from the discovery pool.";
+  const meta=[a.f,a.y,a.ep&&a.ep+" episodes",a.avg&&(a.avg/10).toFixed(1)+"/10 on AniList"].filter(Boolean).join(" · ");
+  const al=discSafeUrl(a.url||"https://anilist.co/search/anime?search="+encodeURIComponent(a.t));
+  const mal=discSafeUrl(a.mal?"https://myanimelist.net/anime/"+a.mal:"https://myanimelist.net/anime.php?q="+encodeURIComponent(a.t));
+  const cover=discSafeUrl(a.covX);
+  box.innerHTML=(cover?'<img src="'+cover+'" alt="" decoding="async">':'<div class="d-cover" aria-hidden="true">'+esc(initial(a.t))+'</div>')+
+    '<div><h3>'+esc(a.t)+'</h3><p>'+esc(meta)+'</p><p>'+esc(why)+'</p>'+(a.description?'<p>'+esc(a.description)+'</p>':'')+
+    '<div class="d-links"><a class="ghost" href="'+al+'" target="_blank" rel="noopener">AniList</a><a class="ghost" href="'+mal+'" target="_blank" rel="noopener">MyAnimeList</a></div></div>';
+}
+async function discRoll(){
+  if(DISC.pending)return;
+  const shelf=rowsOf("anime").filter(a=>!a._temp);
+  const history=discHistory(shelf,DISC.mal,DISC.seen);
+  discSources();
+  if(!shelf.length&&!DISC.mal.length){
+    $("#dStatus").textContent="Load your Anime Shelf or import your MyAnimeList export to get a personalized pick.";
+    return;
+  }
+  const signature=JSON.stringify(shelf.map(a=>[a.id,a.st,a.s]));
+  DISC.pending=true;$("#dRoll").disabled=true;$("#dSeen").disabled=true;$("#dFile").disabled=true;$("#dRemove").disabled=true;
+  $("#dStatus").textContent="Finding a match for your watch history…";
+  try{
+    if(DISC.signature!==signature||!DISC.pool){
+      DISC.signature=signature;
+      const catalog=await discCatalog(shelf,DISC.mal,history.genres).catch(()=>null);
+      if(catalog){
+        const ratings=new Map(DISC.mal.map(a=>[a.mal,a.s]));
+        const extra=catalog.malSeeds.map(a=>({...a,mal:a.idMal,t:a.title.english,ro:a.title.romaji,g:a.genres,s:ratings.get(a.idMal),st:"C"}));
+        DISC.pool={rows:catalog.pool,extra};
+      }else DISC.pool=null;
+    }
+    const mergedHistory=discHistory([...rowsOf("anime").filter(a=>!a._temp),...(DISC.pool?.extra||[])],DISC.mal,DISC.seen);
+    const livePicks=discRank(DISC.pool?.rows||[],mergedHistory);
+    const picks=livePicks.length?livePicks:discRank(DISC_SHORTLIST,mergedHistory);
+    const pick=discChoose(picks,DISC.rolled);
+    DISC.current=pick;
+    if(pick)discKeys(pick).forEach(k=>DISC.rolled.add(k));
+    discPaint(pick);
+    $("#dRoll").textContent=pick?"Roll again":"Try again";
+    $("#dStatus").textContent=pick?(pick.t+(livePicks.length?" · AniList pick":" · Built-in shortlist pick")): "No eligible picks in the current pool.";
+  }finally{
+    DISC.pending=false;$("#dRoll").disabled=false;$("#dSeen").disabled=false;$("#dFile").disabled=false;$("#dRemove").disabled=false;
+  }
+}
+function discParseMal(xml){
+  const doc=new DOMParser().parseFromString(xml,"application/xml");
+  if(doc.querySelector("parsererror")||doc.documentElement?.localName!=="myanimelist")throw new Error("Choose an anime XML export from MyAnimeList.");
+  const result=new Map();
+  for(const item of doc.querySelectorAll("myanimelist > anime")){
+    const val=k=>item.querySelector(k)?.textContent.trim()||"";
+    const mal=Number(val("series_animedb_id")),t=val("series_title"),st=val("my_status").toLowerCase();
+    if(Number.isSafeInteger(mal)&&mal>0&&t&&st)result.set(mal,{mal,t,st,s:Math.min(10,Math.max(0,Number(val("my_score"))||0))});
+  }
+  if(!result.size)throw new Error("This export contains no anime entries.");
+  return [...result.values()];
+}
+function discSetMal(rows){
+  DISC.mal=rows;store.set(DISC_KEY+":mal",rows);DISC.pool=null;DISC.rolled.clear();
+  DISC.current=null;discPaint(null);discSources();
+  $("#dRoll").textContent="Pick an anime";
+  $("#dStatus").textContent="";
+}
+function openDiscover(){
+  lastFocus=document.activeElement;
+  discSources();show("#dsheet");$("#dRoll").focus();
+}
+$("#discoverBtn").addEventListener("click",openDiscover);
+$("#dRoll").addEventListener("click",discRoll);
+$("#dSeen").addEventListener("click",()=>{
+  if(!DISC.current)return;
+  discKeys(DISC.current).forEach(k=>DISC.seen.add(k));
+  store.set(DISC_KEY+":seen",[...DISC.seen]);
+  void discRoll();
+});
+$("#dFile").addEventListener("change",async e=>{
+  const input=e.currentTarget,file=input.files[0];
+  if(!file)return;
+  const status=$("#dImportStatus");
+  input.disabled=true;$("#dRemove").disabled=true;$("#dRoll").disabled=true;$("#dSeen").disabled=true;
+  try{
+    const gz=file.name.toLowerCase().endsWith(".gz");
+    if(gz&&typeof DecompressionStream==="undefined")throw new Error("Unzip the download and choose the .xml file.");
+    const xml=gz?await new Response(file.stream().pipeThrough(new DecompressionStream("gzip"))).text():await file.text();
+    discSetMal(discParseMal(xml));
+    status.textContent="MyAnimeList export imported.";
+  }catch(err){status.textContent=err.message||"The import could not be read."}
+  finally{input.value="";input.disabled=false;$("#dRemove").disabled=false;$("#dRoll").disabled=false;$("#dSeen").disabled=false}
+});
+$("#dRemove").addEventListener("click",()=>{discSetMal([]);$("#dImportStatus").textContent="MyAnimeList import removed."});
 
 /* ================= export ================= */
 const X={scope:mode,st:"all"};
